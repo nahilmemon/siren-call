@@ -28,7 +28,7 @@ document.addEventListener("mousemove", function (event) {
   // Get the user's mouse position
   const mouseX = event.clientX;
   const mouseY = event.clientY;
-  console.log(`mouse xPos: ${mouseX}, mouse yPos: ${mouseY}`);
+  // console.log(`mouse xPos: ${mouseX}, mouse yPos: ${mouseY}`);
 
   // Create properly formatted mouse data object to send to server
   let mouseObject = {
@@ -47,7 +47,7 @@ function drawFish(liveUserMouseData) {
 
 // Listen to the server for another client's mouse moving
 socket.on("mouseMoved", (incomingData) => {
-  console.log(incomingData);
+  // console.log(incomingData);
   // Draw that user's new mouse position
   drawFish(incomingData);
 });
@@ -116,32 +116,32 @@ function displayCommunityPoemsData() {
 
 // === New Community Poems === //
 // Send poem data to the server whenever a visitor submits a poem to the ocean
-communityPoemForm.addEventListener("submit", function (event) {
-  // Prevent page from refreshing
-  event.preventDefault();
-  // Retrieve text from community poem input text field
-  let newCommunityPoem = communityPoemInput.value.trim();
-  console.log(newCommunityPoem);
+// communityPoemForm.addEventListener("submit", function (event) {
+//   // Prevent page from refreshing
+//   event.preventDefault();
+//   // Retrieve text from community poem input text field
+//   let newCommunityPoem = communityPoemInput.value.trim();
+//   console.log(newCommunityPoem);
 
-  // If the text input is empty, then abort mission immediately
-  if (!newCommunityPoem) {
-    return;
-  }
+//   // If the text input is empty, then abort mission immediately
+//   if (!newCommunityPoem) {
+//     return;
+//   }
 
-  // Clear the input text field
-  communityPoemInput.value = "";
+//   // Clear the input text field
+//   communityPoemInput.value = "";
 
-  // Create properly formatted poem data object to send to server
-  let poemObject = {
-    textContents: newCommunityPoem,
-    // Choose positions on a scale 0 - 1, 
-    xPos: Number((Math.random() * 0.8 + 0.1).toFixed(2)),
-    yPos: Number((Math.random() * 0.8 + 0.1).toFixed(2))
-  };
+//   // Create properly formatted poem data object to send to server
+//   let poemObject = {
+//     textContents: newCommunityPoem,
+//     // Choose positions on a scale 0 - 1, 
+//     xPos: Number((Math.random() * 0.8 + 0.1).toFixed(2)),
+//     yPos: Number((Math.random() * 0.8 + 0.1).toFixed(2))
+//   };
 
-  // Send the mouse position to the server
-  socket.emit("submitNewPoem", poemObject);
-});
+//   // Send the mouse position to the server
+//   socket.emit("submitNewPoem", poemObject);
+// });
 
 // Add a clickable community poem pearl into the ocean
 function addCommunityPoemPearl(communityPoem) {

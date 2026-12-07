@@ -20,13 +20,36 @@
   <!-- p5.js Library -->
   <script src="https://cdn.jsdelivr.net/npm/p5@2.3.4/lib/p5.js"></script>
 </head>
-<body id="theaterBody" class="">
-  <!-- === ??? === -->
-  <div id="" class="row">
-    <main id="" class="col-12">
+<body id="body" class="overflow-hidden vh-100 vw-100 m-0 p-0">
+  <!-- Layer 1: Daytime Sky Gradient -->
+  <div id="skyDaytime" class="position-fixed top-0 start-0 w-100 h-100" aria-hidden="true"></div>
 
-    </main>
-  </div>
+  <!-- Layer 2: Drifting Clouds (Two Layers) -->
+  <div id="cloudsBack" class="position-fixed top-0 start-0 w-100 h-100 pe-none" aria-hidden="true"></div>
+  <div id="cloudsFront" class="position-fixed top-0 start-0 w-100 h-100 pe-none" aria-hidden="true"></div>
+
+  <!-- Layer 3: Ocean Water -->
+  <div id="oceanWater" class="position-fixed pe-none" aria-hidden="true"></div>
+
+  <!-- Layer 4: Midnight Sky Gradient Overlay -->
+  <!-- Note: pe-none, i.e. pointer events none, allows clicks to go through this 
+  layer to the objects underneath -->
+  <div id="midnight-overlay" class="position-fixed top-0 start-0 w-100 h-100 z-4 pe-none"></div>
+
+  <!-- Layer 5: Fish -->
+  <div id="oceanCreatures" class=""></div>
+
+  <!-- Layer 6: Rocks, Seashells, Personal Poem Pearls, Invitation -->
+  <main id="oceanPersonalPearls" class=""></main>
+
+  <!-- Layer 7: Community Poem Pearls -->
+  <div id="oceanCommunityPearls" class=""></div>
+
+  <!-- Layer 8: Seagulls -->
+  <div id="oceanSeagulls" class=""></div>
+
+  <!-- Layer 8: Midnight Sky Overlay -->
+  <div id="skyMidnight" class=""></div>
   
   <!-- === Scripts === -->
   <!-- Bootstrap JS -->

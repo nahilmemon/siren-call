@@ -21,3 +21,71 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
 }
+
+/* === Layer 1: Daytime Sky Gradient === */
+#skyDaytime {
+  z-index: 1;
+  /* Bright daytime sky gradient - light blue top to dark blue bottom */
+  background: linear-gradient(180deg, #a2e7ff 0%, #054169 100%);
+}
+
+/* === Layer 2: Drifting Clouds (Two Layers) === */
+#cloudsBack, 
+#cloudsFront {
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  /* Animate the clouds so that they move right to left */
+  animation: driftCloudsAnimation 60s linear infinite;
+}
+
+#cloudsBack {
+  z-index: 2;
+  background-image: url('assets/background/cloudsBack.png');
+}
+
+#cloudsFront {
+  z-index: 3;
+  background-image: url('assets/background/cloudsFront.png');
+}
+
+/* Animation to make the clouds drift right to left */
+@keyframes driftCloudsAnimation {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: -100vw;
+  }
+}
+
+/* === Layer 3: Ocean Water === */
+#oceanWater {
+  z-index: 4;
+  /* Make the ocean layer div a little bigger than the screen so that when it 
+  bobs, it doesn't show the edges of the image.  */
+  width: calc(100vw + 60px);
+  height: calc(100vh + 100px);
+  bottom: -30px;
+  left: -30px;
+  
+  background-image: url('assets/background/oceanWater.png');
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  background-position: top left;
+
+  /* Animate the water so that it gently bobs */
+  animation: bobOceanWaterAnimation 15s ease-in-out infinite alternate;
+}
+
+/* Animation to make the ocean water bob */
+@keyframes bobOceanWaterAnimation {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(15px, -12px);
+  }
+  100% {
+    transform: translate(-15px, 6px);
+  }
+}
