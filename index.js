@@ -96,8 +96,8 @@ io.on("connection", (socket) => {
     // who's mouse was moved
     socket.broadcast.emit("mouseMoved", {
       id: socket.id,
-      x: incomingMouseData.x,
-      y: incomingMouseData.y
+      xPos: incomingMouseData.xPos,
+      yPos: incomingMouseData.yPos
     });
   });
 

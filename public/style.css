@@ -90,6 +90,28 @@ body {
   }
 }
 
+/* === Layer 4: Ocean Creatures === */
+/* Turn user's mouse into a fish */
+body {
+  cursor: url('assets/creatures/fish.png') 16 16, auto;
+}
+
+#oceanCreatures {
+  z-index: 5;
+}
+
+/* Other users' fish cursors */
+.otherFish {
+  position: absolute;
+  width: 50px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  /* To ensure a smooth gliding motion between socket updates */
+  transition: left 0.12s linear, top 0.12s linear;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+
 /* === Layer 5: Personal Poems Floating in Ocean  === */
 #oceanPersonalPoems {
   z-index: 6;
@@ -158,6 +180,14 @@ body {
 }
 
 /* === Personal Poem Modal === */
+/* Make sure the user's mouse is a regular pointer while the modal is open */
+.modal, .modal * {
+  cursor: auto;
+}
+.modal button, .modal .nav-link {
+  cursor: pointer;
+}
+
 /* Overall modal contents */
 .personalModalContent {
   /* MODIFY: choose one of two below options */

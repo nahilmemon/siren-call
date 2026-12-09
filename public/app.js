@@ -2,10 +2,13 @@
 // Community Poem Form
 const communityPoemForm = document.querySelector("#communityPoemForm");
 const communityPoemInput = document.querySelector("#communityPoemInput");
+
 // Socket
 let socket = io();
+
 // Element containing the rocks and seashells for the personal poems layer
 const oceanPersonalPoemsContainer = document.querySelector("#oceanPersonalPoems");
+
 // Personal Poem Modal Elements
 const personalPoemModalEl = document.querySelector("#personalPoemModal");
 const personalPoemModal = new bootstrap.Modal(personalPoemModalEl);
@@ -15,6 +18,13 @@ const reflectionsBody = document.querySelector("#reflectionsBody");
 const poemCustomStyles = document.querySelector("#poemCustomStyles");
 const ruminationsTabButton = document.querySelector("#ruminations-tab");
 
+// For displaying fish cursors of all users
+const oceanCreaturesContainer = document.querySelector("#oceanCreatures");
+// Keeps track of each connected user's fish cursor position via their socket ID
+const otherFishes = {}; 
+// To keep track of the last time the user's mouse position was sent to the 
+// server
+let lastTimeUserSentMousePosition = 0;
 
 // === Socket Events === //
 // Log connection on the client side
@@ -37,15 +47,26 @@ window.addEventListener("load", () => {
 // === Mouse Movement - Live Fish === //
 // Send mouse data to the server whenever the user moves their mouse
 document.addEventListener("mousemove", function (event) {
-  // Get the user's mouse position
-  const mouseX = event.clientX;
-  const mouseY = event.clientY;
+  // To prevent overloading socket, only send data to the server around 30 
+  // times per second
+  const timeRightNow = Date.now();
+  if (timeRightNow - lastTimeUserSentMousePosition < 30) {
+    return;
+  } else {
+    // Update when was the last time data was sent to the server
+    lastTimeUserSentMousePosition = timeRightNow;
+  }
+
+  // Get the user's mouse position and convert them into a percentage of the 
+  // dimensions of the user's screen
+  const mouseXPosPercent = (event.clientX / window.innerWidth) * 100;
+  const mouseYPosPercent = (event.clientY / window.innerHeight) * 100;
   // console.log(`mouse xPos: ${mouseX}, mouse yPos: ${mouseY}`);
 
   // Create properly formatted mouse data object to send to server
   let mouseObject = {
-    x: mouseX,
-    y: mouseY
+    xPos: Number(mouseXPosPercent.toFixed(2)),
+    yPos: Number(mouseYPosPercent.toFixed(2))
   };
 
   // Send the mouse position to the server
@@ -54,7 +75,31 @@ document.addEventListener("mousemove", function (event) {
 
 // Draw a live fish where the given user's mouse is positioned
 function drawFish(liveUserMouseData) {
-  // idk yet... @_@
+  let fishImg = otherFishes[liveUserMouseData.id];
+
+  // If a new visitor arrives, i.e. their fish doesn't exist yet, 
+  // then make a new one for them
+  if (!fishImg) {
+    fishImg = document.createElement("img");
+    fishImg.src = "assets/creatures/fishBig.png";
+    fishImg.alt = "";
+    fishImg.className = "otherFish";
+    oceanCreaturesContainer.appendChild(fishImg);
+    otherFishes[liveUserMouseData.id] = fishImg;
+  }
+
+  // Flip the fish left/right depending on swimming direction
+  const prevXPos = parseFloat(fishImg.dataset.prevXPos || liveUserMouseData.xPos);
+  if (liveUserMouseData.xPos < prevXPos) {
+    fishImg.style.transform = "translate(-50%, -50%) scaleX(-1)";
+  } else if (liveUserMouseData.xPos > prevXPos) {
+    fishImg.style.transform = "translate(-50%, -50%) scaleX(1)";
+  }
+  fishImg.dataset.prevXPos = liveUserMouseData.xPos;
+
+  // Move the fish to the new coordinates
+  fishImg.style.left = `${liveUserMouseData.xPos}%`;
+  fishImg.style.top = `${liveUserMouseData.yPos}%`;
 }
 
 // Listen to the server for another client's mouse moving
@@ -62,6 +107,14 @@ socket.on("mouseMoved", (incomingData) => {
   // console.log(incomingData);
   // Draw that user's new mouse position
   drawFish(incomingData);
+});
+
+// Whenever a user disconnects, remove their fish
+socket.on("userDisconnected", function (disconnectedUserID) {
+  if (otherFishes[disconnectedUserID]) {
+    otherFishes[disconnectedUserID].remove();
+    delete otherFishes[disconnectedUserID];
+  }
 });
 
 // === My Personal Poems === //
@@ -116,10 +169,6 @@ async function getPersonalPoemsDataLocally() {
 }
 
 // Display each personal poem
-// function displayPersonalPoemsData() {
-  
-// }
-
 function displayPersonalPoemsData(poemsList) {
   // Clear out anything currently inside the container to avoid duplicating a
   // rock/seashell by mistake
