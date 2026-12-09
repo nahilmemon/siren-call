@@ -48,6 +48,31 @@
   <!-- Layer 8: Midnight Sky Overlay -->
   <div id="skyMidnight" class=""></div>
 
+  <!-- === Layer 9: Intro Poem Overlay === -->
+  <div id="sirenIntroOverlay" class="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center px-5">
+    <!-- Left arrow -->
+    <button type="button" id="introPrevButton" class="introArrowButton introArrowLeft" aria-label="Previous">
+      <img src="assets/hud/leftArrow.png" alt="" />
+    </button>
+
+    <!-- Center Content Area -->
+    <div class="sirenIntroCenter text-center px-3">
+      <!-- Poem title -->
+      <h1 id="sirenIntroTitle" class="display-4 d-none"><strong>A Siren’s Call</h1>
+      <!-- Poem text -->
+      <div id="sirenStanzaText" class="fs-6 poemTextPreserve d-none"></div>
+      <!-- Enter button -->
+      <button type="button" id="introEnterButton" class="btn fs-2 d-none">ENTER</button>
+    </div>
+
+    <!-- Right arrow -->
+    <button type="button" id="introNextButton" class="introArrowButton introArrowRight" aria-label="Next">
+      <img src="assets/hud/rightArrow.png" alt="" />
+    </button>
+
+  </div>
+
+
   <!-- === Personal Poem Modal === -->
   <!-- Personal Poem Modal (Scrollable + 2 Tabs) -->
   <div class="modal fade" id="personalPoemModal" tabindex="-1" aria-labelledby="personalPoemTitle" aria-hidden="true">

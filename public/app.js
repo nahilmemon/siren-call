@@ -26,6 +26,29 @@ const otherFishes = {};
 // server
 let lastTimeUserSentMousePosition = 0;
 
+// === Intro Poem Overlay: A Siren's Call === //
+const sirenIntroSlides = [
+  { type: "title", text: "A Siren’s Call" },
+  { type: "stanza", text: "How does a siren call if she can’t sing?\nHow does a siren call if her voice isn’t steady? Weak? Fragile? Quiet? Soft?\nHow does a siren call if her voice can’t stand up against the cacophony of the world?" },
+  { type: "stanza", text: "This call is for the bullied.\nThis call is for those deemed “weak”.\nThis call is for those who've been stepped upon.\nThis call is for those let down by everyone,\n    Especially the ones they placed their love in.\n    Especially the ones they placed their trust in.\n    Especially the ones who should have protected them." },
+  { type: "stanza", text: "This call is for the misfits.\nThis call is for those who want to be brave.\nThis call is for those who want safety and refuge.\nThis call is for those who want a new home." },
+  { type: "stanza", text: "This call is for you." },
+  { type: "enter" }
+];
+
+const sirenIntroOverlay = document.querySelector("#sirenIntroOverlay");
+const sirenIntroCenter = document.querySelector(".sirenIntroCenter");
+const sirenIntroTitle = document.querySelector("#sirenIntroTitle");
+const sirenIntroStanzaText = document.querySelector("#sirenStanzaText");
+const introPrevButton = document.querySelector("#introPrevButton");
+const introNextButton = document.querySelector("#introNextButton");
+const introEnterButton = document.querySelector("#introEnterButton");
+
+let currentIntroSlideIndex = 0;
+document.body.classList.add("introActive");
+
+const showFishCursorAfterIntroDelay = 1500;
+
 // === Socket Events === //
 // Log connection on the client side
 socket.on("connect", () => {
@@ -42,6 +65,70 @@ window.addEventListener("load", () => {
 
   // Get all the community poems from the database
   getCommunityPoemsData();
+});
+
+// === Intro Overlay: A Siren's Call === //
+// Figure out the slide fade out speed from the css variable
+const slideFadeTime = parseFloat(
+  getComputedStyle(document.documentElement).getPropertyValue("--slide-fade-time")
+);
+
+function displayIntroSlide() {
+  sirenIntroCenter.style.opacity = 0;
+
+  setTimeout(() => {
+    const currentSlide = sirenIntroSlides[currentIntroSlideIndex];
+
+    // Hide all 3 center views first, then reveal only the active one
+    sirenIntroTitle.classList.add("d-none");
+    sirenIntroStanzaText.classList.add("d-none");
+    introEnterButton.classList.add("d-none");
+
+    if (currentSlide.type === "title") {
+      sirenIntroTitle.textContent = currentSlide.text;
+      sirenIntroTitle.classList.remove("d-none");
+    } else if (currentSlide.type === "stanza") {
+      // Split this stanza into individual lines so that the css can decrease 
+      // line spacing between wrapped lines vs. actual lines
+      sirenIntroStanzaText.innerHTML = currentSlide.text
+        .split("\n")
+        .map((line) => `<div class="stanzaLine">${line}</div>`)
+        .join("");
+      sirenIntroStanzaText.classList.remove("d-none");
+    } else if (currentSlide.type === "enter") {
+      introEnterButton.classList.remove("d-none");
+    }
+
+    // Update left/right arrow disabled states
+    introPrevButton.disabled = currentIntroSlideIndex === 0;
+    introNextButton.disabled = currentIntroSlideIndex === sirenIntroSlides.length - 1;
+
+    sirenIntroCenter.style.opacity = 1;
+  }, slideFadeTime);
+}
+
+displayIntroSlide();
+
+introPrevButton.addEventListener("click", () => {
+  if (currentIntroSlideIndex > 0) {
+    currentIntroSlideIndex--;
+    displayIntroSlide();
+  }
+});
+
+introNextButton.addEventListener("click", () => {
+  if (currentIntroSlideIndex < sirenIntroSlides.length - 1) {
+    currentIntroSlideIndex++;
+    displayIntroSlide();
+  }
+});
+
+introEnterButton.addEventListener("click", () => {
+  sirenIntroOverlay.classList.add("riseUp");
+  setTimeout(() => {
+    document.body.classList.remove("introActive");
+    sirenIntroOverlay.remove();
+  }, showFishCursorAfterIntroDelay);
 });
 
 // === Mouse Movement - Live Fish === //
