@@ -1,0 +1,32 @@
+{
+  "id": "personalPoem010",
+  "title": "The Lady with an Umbrella",
+  "ruminationsHTML": "Did you know that there is a lot you can do with an umbrella?\n\nYou can use an umbrella to\n    Shield yourself from the intense sun.\nYou can use an umbrella to\n    Shield yourself from the rain.\nYou can use an umbrella to\n    Shield yourself from the rainfall of your own tears.\nYou can use an umbrella to\n    Shield yourself from creepy men or attackers\n        And stab them in the eyes.\nYou can use an umbrella to\n    Fly through the sky.\n\nThere's a lot you can do with an umbrella.\n\nSo please beware of the lady wielding an umbrella...",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "I like umbrellas. They're so versatile, even in a land where there is little rain. I imagined my game persona as a witch riding an umbrella instead of a broom, or gently floating down from the sky with an open umbrella.\n\nI really loved how, in The King's Avatar, the main character's weapon was an umbrella that could shift into several different forms.\n\nOne day, someone recommended another show in which an umbrella had an important significance. One rabbit hole led to another, and I eventually learned that people actually commit murder with them... o_O\n\nSo yeah, umbrellas are both powerful and scary. Never mess with a person carrying an umbrella. Beware!",
+  "reflectionsCSS": "",
+  "rock": { 
+    "image": "rock01.png", 
+    "xPos": 66, 
+    "yPos": 66, 
+    "size": 150, 
+    "rotation": -9, 
+    "flip": 1 
+  },
+  "seashellClosed": { 
+    "image": "seashellClosedGreen.png", 
+    "xPos": 48, 
+    "yPos": 38, 
+    "size": 45, 
+    "rotation": 12, 
+    "flip": -1 
+  },
+  "seashellOpened": { 
+    "image": "seashellOpenGreen.png", 
+    "xPos": 48, 
+    "yPos": 38, 
+    "size": 45, 
+    "rotation": -16, 
+    "flip": -1 
+  }
+}

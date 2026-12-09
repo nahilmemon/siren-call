@@ -1,10 +1,10 @@
 {
   "id": "personalPoem001",
-  "title": "Tides 1",
-  "ruminationsHTML": "<p class='indent-1'>Come and go...</p><p class='indent-1'>Come and go...</p><p class='big-word'>When will my <strong>pain</strong> come and go...?</p>",
-  "ruminationsCSS": ".poem-scope .indent-1 { margin-left: 2rem; } .poem-scope .big-word { font-size: 1.5rem; margin-top: 1.5rem; }",
-  "reflectionsHTML": "<p class='color'>I wrote this poem while staring out at the sea, heart aching from the loss of a dear friend. Why does no one ever talk about friendship break ups?</p>",
-  "reflectionsCSS": ".poem-scope .color { color: #fff; }",
+  "title": "Spyglass",
+  "ruminationsHTML": "To some I’m an engineer, to some an artist\nTo some I’m a teacher, to some a student\nTo some I’m an adult, to some a child\n\nTo some I’m logical, to some I’m emotional\nTo some I’m cautious, to some I’m daring\nTo some I’m scared, to some I’m brave\nTo some I’m sensitive, to some I’m fragile\n\nTo some I’m hopeful, to some I’m delusional\nTo some I’m ambitious, to some I’m foolish\nTo some I’m sociable, to some I’m socially anxious\nTo some I’m curious, to some I’m intrusive\n\nTo some I’m kind, to some I’m weak\nTo some I’m right, to some I’m wrong\nTo some I’m a hero, to some I’m a villain\n\nTo some I’m viewed through this lens,\nTo some I’m viewed through that\nBut to all, I implore,\nPut down your spyglass\nWiden your field of vision\nFor I am but human",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "My messy notes from when I wrote this poem:\n\nI was trying to show a shift between the stanzas, going from identity or roles in life to personality traits that often seem contradictory at first glance but can coexist, to positive attributes being reframed as negative ones and how people interpret the same actions differently—judgment and moral perception of one's character.\n\nAnd ending with the idea that if you view people through spyglasses, you risk being too narrow-minded and tunnel-visioned that you can miss out on the whole of a person—not so much to change perspective in how you view people, but to broaden your perspective to get a more complete view, because an existing perspective might not be false per se, but perhaps incomplete. A person can contain contradictions and be complex, multi-faceted creatures.\n\nAlso, spyglass imagery is nice because you use those to not only see narrow, but also view people from a distance.",
+  "reflectionsCSS": "",
   "rock": {
     "image": "rock01.png",
     "xPos": 38,

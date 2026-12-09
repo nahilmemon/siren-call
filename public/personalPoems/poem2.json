@@ -1,10 +1,10 @@
 {
   "id": "personalPoem002",
-  "title": "Tides 2",
-  "ruminationsHTML": "<p class='indent-1'>Come and go...</p><p class='indent-1'>Come and go...</p><p class='big-word'>When will my <strong>pain</strong> come and go...?</p>",
-  "ruminationsCSS": ".poem-scope .indent-1 { margin-left: 2rem; } .poem-scope .big-word { font-size: 1.5rem; margin-top: 1.5rem; }",
-  "reflectionsHTML": "<p class='color'>I wrote this poem while staring out at the sea, heart aching from the loss of a dear friend. Why does no one ever talk about friendship break ups?</p>",
-  "reflectionsCSS": ".poem-scope .color { color: #fff; }",
+  "title": "Remember",
+  "ruminationsHTML": "I can't seem to remember\n    When did the world start to lose color.\nI can't seem to remember\n    When did the world start to grow dimmer.\nI can't seem to remember\n    When did the world start to get narrower.\nI can't seem to remember\n    When did my world slowly fade away.\n\nI can't seem to remember\n    When did I start to wait for the sun to set,\n        As soon as the sun began to rise.\nI can't seem to remember\n    When did I start to wait for the sun to rise,\n        As soon as the sun began to set.\nI can't seem to remember\n    When did I let my time slip away.\n\nI can't seem to remember\n    Where the last few years of my life went\nBut I want to remember\n    Where my next few years will go",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "When you finally realize how stagnant your life has become, and don't want to tread down that path anymore...",
+  "reflectionsCSS": "",
   "rock": {
     "image": "rock01.png",
     "xPos": 42,

@@ -1,10 +1,10 @@
 {
   "id": "personalPoem005",
-  "title": "Tides 5",
-  "ruminationsHTML": "<p class='indent-1'>Come and go...</p><p class='indent-1'>Come and go...</p><p class='big-word'>When will my <strong>pain</strong> come and go...?</p>",
-  "ruminationsCSS": ".poem-scope .indent-1 { margin-left: 2rem; } .poem-scope .big-word { font-size: 1.5rem; margin-top: 1.5rem; }",
-  "reflectionsHTML": "<p class='color'>I wrote this poem while staring out at the sea, heart aching from the loss of a dear friend. Why does no one ever talk about friendship break ups?</p>",
-  "reflectionsCSS": ".poem-scope .color { color: #fff; }",
+  "title": "If Only...",
+  "ruminationsHTML": "If only you could see\nWhat I see\nWhen I look outside the window\n\nIf only you could feel\nWhat I feel\nWhen I step outside the door\n\nIf only you could hear\nWhat I hear\nWhen my thoughts overwhelm me\n\nIf only\n    You could understand...",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "I can't tell if this poem is truly unfinished, or if that just mimics the nature of longing to be understood...",
+  "reflectionsCSS": "",
   "rock": {
     "image": "rock01.png",
     "xPos": 50,

@@ -1,10 +1,10 @@
 {
   "id": "personalPoem004",
-  "title": "Tides 4",
-  "ruminationsHTML": "<p class='indent-1'>Come and go...</p><p class='indent-1'>Come and go...</p><p class='big-word'>When will my <strong>pain</strong> come and go...?</p>",
-  "ruminationsCSS": ".poem-scope .indent-1 { margin-left: 2rem; } .poem-scope .big-word { font-size: 1.5rem; margin-top: 1.5rem; }",
-  "reflectionsHTML": "<p class='color'>I wrote this poem while staring out at the sea, heart aching from the loss of a dear friend. Why does no one ever talk about friendship break ups?</p>",
-  "reflectionsCSS": ".poem-scope .color { color: #fff; }",
+  "title": "Why?",
+  "ruminationsHTML": "Once upon a time,\nIf she insulted me,\nI brushed it off as a lack of tact.\n\nOnce upon a time,\nIf they hurt me,\nI brushed it off as an honest mistake.\n\nOnce upon a time,\nIf he crossed a boundary,\nI brushed it off as a difference in perspective.\n\nBut now?\n\nNow that I'm less scared of the world,\nNow that I'm less alone,\nNow that I've learned what true kindness is,\nI can't help but question.\n\nWhy should I let them insult me?\nWhy should I let him hurt me?\nWhy should I let her cross a boundary?\n\nNow,\nIf he insults me,\nI call him out.\nBut they call me fragile.\n\nNow,\nIf she hurts me,\nI don't tolerate it.\nBut they say I need thicker skin.\n\nNow,\nIf they cross a boundary,\nI step away.\nBut they say I need more resilience.\n\nBut why?\n\nWhy should I let them insult me?\nWhy should I let them hurt me?\nWhy should I let them cross my boundaries?\n\nWhy should I prove\nThat I can withstand all this pain?\n\nJust why am I the one at fault?\nAnd not they?",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "Is it really fragility to not want to put up with being stepped upon anymore? Or is it strength to stand up?",
+  "reflectionsCSS": "",
   "rock": {
     "image": "rock01.png",
     "xPos": 84,

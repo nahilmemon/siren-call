@@ -1,0 +1,32 @@
+{
+  "id": "personalPoem009",
+  "title": "Reaper",
+  "ruminationsHTML": "Why is it that, despite\n    having grown up with your presence\nWhy is it that, despite\n    knowing you were always lurking\n        by my door\n\nWhy is it that, despite\n    how hard I've tried\nWhy is it that, despite\n    how much I was aware\nWhy is it that, despite\n    how expected it truly was\n\nAnd yet\nAnd yet\nAnd yet\n\nI still can't seem to\n    process what you've taken away\nI still can't seem to\n    understand how this is all no more\nI still can't seem to\n    accept\n        you\n\nI'm sorry",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "First, my great uncle died.\nAnd then dad’s friend.\nAnd then Drank’s grandma.\nAnd then that movie character.\nAnd soon… mom…?\n\nAnticipatory grief...\nThis poem is an apology to the Grim Reaper, because I know it’s not their fault.\nAnd yet…",
+  "reflectionsCSS": "",
+  "rock": { 
+    "image": "rock01.png", 
+    "xPos": 32, 
+    "yPos": 42, 
+    "size": 150, 
+    "rotation": 6, 
+    "flip": -1 
+  },
+  "seashellClosed": { 
+    "image": "seashellClosedGreen.png", 
+    "xPos": 50, 
+    "yPos": 36, 
+    "size": 45, 
+    "rotation": -10, 
+    "flip": 1 
+  },
+  "seashellOpened": { 
+    "image": "seashellOpenGreen.png", 
+    "xPos": 50, 
+    "yPos": 36, 
+    "size": 45, 
+    "rotation": 18, 
+    "flip": 1 
+  }
+}

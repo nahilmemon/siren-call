@@ -1,0 +1,32 @@
+{
+  "id": "personalPoem000",
+  "title": "A Siren’s Call",
+  "ruminationsHTML": "How does a siren call if she can’t sing?\nHow does a siren call if her voice isn’t steady? Weak? Fragile? Quiet? Soft?\nHow does a siren call if her voice can’t stand up against the cacophony of the world?\n\nThis call is for the bullied.\nThis call is for those deemed “weak”.\nThis call is for those who've been stepped upon.\nThis call is for those let down by everyone,\n    Especially the ones they placed their love in.\n    Especially the ones they placed their trust in.\n    Especially the ones who should have protected them.\n\nThis call is for the misfits.\nThis call is for those who want to be brave.\nThis call is for those who want safety and refuge.\nThis call is for those who want a new home.\n\nThis call is for you.",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "Inspired by the tale of Princess Kandita, or Nyai Roro Kidul, from Javanese folklore. Betrayed and cast out of her court out of jealousy, she walked into the ocean, healed, and rose as the sovereign Queen of the Southern Sea. Unlike Western sirens, she didn't lure people to their doom; she proved you don't have to become cruel to be powerful. Soft can be strong. In many ways, I felt her story mirrored mine. She inspired me to stay true to my soft self and speak up instead of conforming to someone abrasive to belong. Soft people deserve space on the internet too.\n\nThis healing ocean anthology is inspired by this version of her tale.",
+  "reflectionsCSS": "",
+  "rock": {
+    "image": "rock01.png",
+    "xPos": 48,
+    "yPos": 82,
+    "size": 200,
+    "rotation": -3,
+    "flip": 1
+  },
+  "seashellClosed": {
+    "image": "seashellClosedGreen.png",
+    "xPos": 50,
+    "yPos": 38,
+    "size": 45,
+    "rotation": 8,
+    "flip": 1
+  },
+  "seashellOpened": {
+    "image": "seashellOpenGreen.png",
+    "xPos": 50,
+    "yPos": 38,
+    "size": 45,
+    "rotation": -16,
+    "flip": 1
+  }
+}

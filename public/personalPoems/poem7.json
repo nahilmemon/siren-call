@@ -1,10 +1,10 @@
 {
   "id": "personalPoem007",
-  "title": "Tides 7",
-  "ruminationsHTML": "<p class='indent-1'>Come and go...</p><p class='indent-1'>Come and go...</p><p class='big-word'>When will my <strong>pain</strong> come and go...?</p>",
-  "ruminationsCSS": ".poem-scope .indent-1 { margin-left: 2rem; } .poem-scope .big-word { font-size: 1.5rem; margin-top: 1.5rem; }",
-  "reflectionsHTML": "<p class='color'>I wrote this poem while staring out at the sea, heart aching from the loss of a dear friend. Why does no one ever talk about friendship break ups?</p>",
-  "reflectionsCSS": ".poem-scope .color { color: #fff; }",
+  "title": "Slots",
+  "ruminationsHTML": "Perhaps I met you when\n    your clouds were dark and stormy\nPerhaps I met you when\n    your six slots were all empty\nPerhaps I met you when\n    you needed a hand\nPerhaps I was the only one\n    who could give you that hand\nAnd perhaps I too really needed your hand\n\nBut now that your\n    clouds have cleared\nBut now that there are\n    so many other hands\nBut now that there are\n    so many others to fill your slots\nBut now that I\n    am the only one in need\nBut now I\n    have been forgotten\n\nAnd now I\n    don't know what to do",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "When you feel a friend slowly slipping away...\nThe slots being an allusion to the limited number of Pokémon you can carry.",
+  "reflectionsCSS": "",
   "rock": {
     "image": "rock01.png",
     "xPos": 28,

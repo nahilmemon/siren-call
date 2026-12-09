@@ -1,10 +1,10 @@
 {
   "id": "personalPoem008",
-  "title": "Tides 8",
-  "ruminationsHTML": "<p class='indent-1'>Come and go...</p><p class='indent-1'>Come and go...</p><p class='big-word'>When will my <strong>pain</strong> come and go...?</p>",
-  "ruminationsCSS": ".poem-scope .indent-1 { margin-left: 2rem; } .poem-scope .big-word { font-size: 1.5rem; margin-top: 1.5rem; }",
-  "reflectionsHTML": "<p class='color'>I wrote this poem while staring out at the sea, heart aching from the loss of a dear friend. Why does no one ever talk about friendship break ups?</p>",
-  "reflectionsCSS": ".poem-scope .color { color: #fff; }",
+  "title": "Pieces",
+  "ruminationsHTML": "My life is but a puzzle,\nwhere some of the pieces are missing.\nSome got stepped on.\nSome have melted.\nSome were even thrown away.\nAnd so I find myself\ntrying to fill in the gaps\nwith rather questionable items.\nSometimes it works.\nSometimes it doesn’t.\nSo I try and try again.\nMy life is in constant iteration.",
+  "ruminationsCSS": "",
+  "reflectionsHTML": "Reflections drifting in soon...",
+  "reflectionsCSS": "",
   "rock": {
     "image": "rock01.png",
     "xPos": 74,
