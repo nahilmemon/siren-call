@@ -4,6 +4,8 @@ const communityPoemForm = document.querySelector("#communityPoemForm");
 const communityPoemInput = document.querySelector("#communityPoemInput");
 // Socket
 let socket = io();
+// Element containing the rocks and seashells for the personal poems layer
+const oceanPersonalPoemsContainer = document.querySelector("#oceanPersonalPoems");
 
 // === Socket Events === //
 // Log connection on the client side
@@ -16,7 +18,8 @@ window.addEventListener("load", () => {
   console.log("Client side app.js has successfully loaded!");
 
   // Get all the personal poems from the database
-  getPersonalPoemsData();
+  // getPersonalPoemsDataFromDatabase();
+  getPersonalPoemsDataLocally();
 
   // Get all the community poems from the database
   getCommunityPoemsData();
@@ -54,7 +57,7 @@ socket.on("mouseMoved", (incomingData) => {
 
 // === My Personal Poems === //
 // Get all the personal poems data from the database
-async function getPersonalPoemsData() {
+async function getPersonalPoemsDataFromDatabase() {
   try {
     console.log("Attempting to get the personal poems data from the server:");
     // Fetch all the personal poems from the database
@@ -78,10 +81,133 @@ async function getPersonalPoemsData() {
   }
 }
 
-// Display each personal poem
-function displayPersonalPoemsData() {
-  
+// Get all the personal poems data locally from the public folder
+async function getPersonalPoemsDataLocally() {
+  try {
+    console.log("Attempting to get the personal poems data locally:");
+    // First, get the list of poem filenames
+    const poemNamesListResponse = await fetch("personalPoems/index.json");
+    const poemFiles = await poemNamesListResponse.json();
+
+    // Then, fetch every single poem file, but do so in parallel rather than
+    // sequentially
+    const personalPoemsData = await Promise.all(
+      poemFiles.map(async (poemFileName) => {
+        const response = await fetch(`personalPoems/${poemFileName}`);
+        return response.json();
+      })
+    );
+
+    console.log("Personal poems retrieved:", personalPoemsData);
+    // Next step: we will pass personalPoemsData into displayPersonalPoemsData()!
+    displayPersonalPoemsData(personalPoemsData)
+  } catch (error) {
+    console.error("Error loading personal poem files:", error);
+  }
 }
+
+// Display each personal poem
+// function displayPersonalPoemsData() {
+  
+// }
+
+function displayPersonalPoemsData(poemsList) {
+  // Clear out anything currently inside the container to avoid duplicating a
+  // rock/seashell by mistake
+  oceanPersonalPoemsContainer.innerHTML = "";
+
+  // Loop through each poem object from the personalPoems/index.json file
+  poemsList.forEach((poem) => {
+    // Create the outer rock container (<div class="rockPositioning">)
+    const rockDiv = document.createElement("div");
+    rockDiv.classList.add("rockPositioning");
+    rockDiv.style.left = `${poem.rock.xPos}%`;
+    rockDiv.style.top = `${poem.rock.yPos}%`;
+    rockDiv.style.setProperty("--rock-rotation", `${poem.rock.rotation}deg`);
+    rockDiv.style.setProperty("--rock-flip", poem.rock.flip ?? 1);
+    
+    // Create the rock image (<img class="rockImage">)
+    const rockImg = document.createElement("img");
+    // Use a safe fall back source in case it couldn't find the image specified
+    // in the json file
+    rockImg.src = `assets/rocks/${poem.rock.image || "rock01.png"}`;
+    rockImg.alt = ""; // No alt text since the rock is only decorative
+    rockImg.classList.add("rockImage");
+
+    // Create a clickable seashell button (using the closed seashell image 
+    // initially)
+    const seashellButton = document.createElement("button");
+    seashellButton.type = "button";
+    seashellButton.classList.add("seashellButton", "seashellClosedButton");
+    seashellButton.setAttribute("aria-label", `Open seashell to read ${poem.title}`);
+
+    // Use the values from the poem's json file to position and size the 
+    // seashell
+    seashellButton.style.setProperty("--shell-xPos", `${poem.seashellClosed.xPos}%`);
+    seashellButton.style.setProperty("--shell-yPos", `${poem.seashellClosed.yPos}%`);
+    seashellButton.style.setProperty("--shell-size", `${poem.seashellClosed.size}%`);
+    seashellButton.style.setProperty("--shell-rotation", `${poem.seashellClosed.rotation}deg`);
+    seashellButton.style.setProperty("--shell-flip", poem.seashellClosed.flip ?? 1);
+
+    // Place the closed seashell image inside the seashell button
+    const seashellImg = document.createElement("img");
+    // Use a safe fall back source in case it couldn't find the image specified
+    // in the json file
+    seashellImg.src = `assets/pearl/${poem.seashellClosed.image || "seashellClosedGreen.png"}`;
+    seashellImg.alt = "";
+    seashellButton.appendChild(seashellImg);
+
+    // To keep track on whether the seashell has been opened yet or not
+    let isSeashellOpened = false;
+
+    seashellButton.addEventListener("click", () => {
+      // If the seashell is closed, i.e. hasn't been opened before
+      if (!isSeashellOpened) {
+        // Update seashell's opening state
+        isSeashellOpened = true;
+        // Swap the image to the opened version 
+        // Note: sse a safe fall back source in case it couldn't find the image 
+        // specified in the json file
+        seashellImg.src = `assets/pearl/${poem.seashellOpened.image || "seashellOpenGreen.png"}`;
+        // Use the correct clip path to modify the hitbox around the seashell
+        seashellButton.classList.remove("seashellClosedButton");
+        seashellButton.classList.add("seashellOpenedButton");
+
+        // Modify the position and size of the seashell for the new opened state
+        seashellButton.style.setProperty("--shell-xPos", `${poem.seashellOpened.xPos}%`);
+        seashellButton.style.setProperty("--shell-yPos", `${poem.seashellOpened.yPos}%`);
+        seashellButton.style.setProperty("--shell-size", `${poem.seashellOpened.size}%`);
+        seashellButton.style.setProperty("--shell-rotation", `${poem.seashellOpened.rotation}deg`);
+        seashellButton.style.setProperty("--shell-flip", poem.seashellOpened.flip ?? 1);
+        
+        // Wait a moment to let the user see the shell open up before 
+        // displaying the poem modal
+        setTimeout(() => {
+          console.log(`Opening modal for: ${poem.title}`);
+          openPersonalPoemModal(poem);
+        }, 400);
+      } 
+      // Otherwise, if the seashell has been opened before
+      else {
+        // Open the modal immediately
+        console.log(`Reopening modal for: ${poem.title}`);
+        openPersonalPoemModal(poem);
+      }
+    });
+
+    // 5. Put the rock image and shell button inside the rock container, 
+    // then add to the page
+    rockDiv.appendChild(rockImg);
+    rockDiv.appendChild(seashellButton);
+    oceanPersonalPoemsContainer.appendChild(rockDiv);
+  });
+}
+
+// Open a poem modal for my personal poems
+function openPersonalPoemModal(poem) {
+  console.log("opening the modal now yay");
+}
+
 
 // === Old Community Poems === //
 // Get all the personal poems data from the database

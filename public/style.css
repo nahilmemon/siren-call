@@ -89,3 +89,72 @@ body {
     transform: translate(-15px, 6px);
   }
 }
+
+/* === Layer 5: Personal Poems Floating in Ocean  === */
+#oceanPersonalPoems {
+  z-index: 6;
+}
+
+.rockPositioning {
+  position: absolute;
+  /* Ensure rock stays between 95px (tablet/phone) and 150px (desktop) */
+  width: clamp(95px, 11vw, 150px);
+  /* Based on the given xPos and yPos, first change the origin of the rock to 
+  these coordinates. Then rotate it around this new origin. */
+  transform-origin: center center;
+  transform: translate(-50%, -50%) rotate(var(--rock-rotation, 0deg));
+  /* Make sure the rock isn't clickable */
+  pointer-events: none;
+}
+
+.rockImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  /* Flip = 1 is the normal version, flip = -1 is a horizontal flip */
+  transform: scaleX(var(--rock-flip, 1));
+}
+
+.seashellButton {
+  position: absolute;
+  /* Custom position, size, and rotation relative to its rock */
+  left: var(--shell-xPos, 50%);
+  top: var(--shell-yPos, -15%);
+  width: var(--shell-size, 45%);
+  transform-origin: center center;
+  transform: translate(-50%, -50%) rotate(var(--shell-rotation, 0deg)) scaleX(var(--shell-flip, 1));
+
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.seashellClosedButton {
+  /* Modify the hitbox for the closed seahell to prevent clicking transparent 
+  areas */
+  clip-path: polygon(57.5% 0.5%, 65.3% 1.6%, 65.6% 8.2%, 71.5% 13.7%, 80.3% 18.5%, 93.6% 25.5%, 98.2% 31.9%, 99.7% 38.7%, 97.3% 47.3%, 97.7% 57%, 94.1% 62.4%, 90.4% 64.5%, 90.9% 68.8%, 89.8% 75%, 86.8% 79.6%, 83.6% 81.6%, 80% 80.6%, 79.2% 86.7%, 77.2% 92.8%, 72.1% 96%, 68% 96.1%, 65.2% 95.7%, 62.6% 98.8%, 59.4% 99.5%, 54.8% 99.5%, 48.7% 100%, 43.4% 99.5%, 37.1% 100%, 31.7% 98.9%, 25.6% 100%, 20.4% 97.7%, 18.6% 91.3%, 17.5% 88.7%, 14.7% 90%, 10.5% 89%, 8% 85.6%, 7% 79.9%, 6% 77.9%, 2.9% 75.6%, 0.7% 72.1%, 0.8% 67.6%, 0% 61.9%, 1.4% 56.5%, 6.9% 46.5%, 13.4% 35.7%, 17.9% 29.6%, 16.3% 23.4%, 13.7% 17.3%, 13.2% 10.8%, 19% 7.5%, 30.1% 5.5%, 37.3% 0%, 45.5% 0%, 50.6% 3.3%, 54.9% 2.6%);
+}
+
+.seashellOpenedButton {
+  /* Modify the hitbox for the closed seahell to prevent clicking transparent 
+  areas */
+  clip-path: polygon(42.9% 0%, 47.5% 0.5%, 52.1% 3.4%, 53% 5.3%, 53.4% 12.1%, 61.2% 12.1%, 66.7% 14.9%, 69.7% 19.8%, 68.4% 25.6%, 73.3% 25.7%, 77.6% 28.5%, 79.3% 35.1%, 77.1% 44.3%, 72.3% 51.3%, 65.3% 58.3%, 65.3% 59.7%, 66.2% 60.7%, 75.3% 60.7%, 87.7% 63.1%, 95.4% 66%, 97.7% 67.5%, 100% 70.4%, 100% 79%, 96.6% 85.3%, 89.6% 90.9%, 82.6% 94.5%, 71.6% 98.1%, 63.5% 98.4%, 55.7% 100%, 44.7% 100%, 38.8% 99%, 33.6% 97.3%, 28.2% 95.3%, 21% 89.3%, 17.1% 82.4%, 17.1% 73.9%, 19.6% 69.5%, 9.3% 63.9%, 3.9% 58%, 0% 51%, 0.5% 42.2%, 0% 32%, 1.4% 25.2%, 2.7% 22.3%, 5% 19.9%, 10% 18.4%, 10.2% 13.9%, 13.6% 7.6%, 18.2% 5.2%, 23.2% 3.6%, 28.3% 4.4%, 31.1% 6.3%, 36.5% 1.9%, 42.5% 0.5%);
+}
+
+.seashellButton:hover {
+  transform: translate(-50%, -50%) rotate(var(--shell-rotation, 0deg)) scaleX(var(--shell-flip, 1)) scale(1.1);
+}
+
+.seashellButton img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+
