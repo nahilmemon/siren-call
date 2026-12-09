@@ -1,0 +1,32 @@
+{
+  "id": "personalPoem006",
+  "title": "Tides 6",
+  "ruminationsHTML": "<p class='indent-1'>Come and go...</p><p class='indent-1'>Come and go...</p><p class='big-word'>When will my <strong>pain</strong> come and go...?</p>",
+  "ruminationsCSS": ".poem-scope .indent-1 { margin-left: 2rem; } .poem-scope .big-word { font-size: 1.5rem; margin-top: 1.5rem; }",
+  "reflectionsHTML": "<p class='color'>I wrote this poem while staring out at the sea, heart aching from the loss of a dear friend. Why does no one ever talk about friendship break ups?</p>",
+  "reflectionsCSS": ".poem-scope .color { color: #fff; }",
+  "rock": {
+    "image": "rock01.png",
+    "xPos": 14,
+    "yPos": 44,
+    "size": 150,
+    "rotation": -4,
+    "flip": 1
+  },
+  "seashellClosed": {
+    "image": "seashellClosedGreen.png",
+    "xPos": 46,
+    "yPos": 40,
+    "size": 45,
+    "rotation": -10,
+    "flip": -1
+  },
+  "seashellOpened": {
+    "image": "seashellOpenGreen.png",
+    "xPos": 46,
+    "yPos": 40,
+    "size": 45,
+    "rotation": 18,
+    "flip": -1
+  }
+}
