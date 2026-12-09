@@ -157,4 +157,17 @@ body {
   display: block;
 }
 
+/* === Personal Poem Modal === */
+.personalModalContent {
+  background-color: #062b3d;
+  color: #e8f8ff;
+  border: 2px solid var(--text-color);
+  border-radius: 1rem;
+}
 
+/* Preserve whitespace like indentation and line breaks for plain text and HTML poems */
+.poemTextPreserve {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 1.15rem;
+}

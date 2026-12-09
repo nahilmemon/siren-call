@@ -47,7 +47,57 @@
 
   <!-- Layer 8: Midnight Sky Overlay -->
   <div id="skyMidnight" class=""></div>
-  
+
+  <!-- === Personal Poem Modal === -->
+  <!-- Personal Poem Modal (Scrollable + 2 Tabs) -->
+  <div class="modal fade" id="personalPoemModal" tabindex="-1" aria-labelledby="personalPoemTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content personalModalContent">
+        
+        <!-- Header-->
+        <div class="modal-header border-0">
+          <!-- Poem title -->
+          <h2 class="modal-title fs-4" id="personalPoemTitle">Poem Title</h2>
+          <!-- Close button -->
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- Show two tabs -->
+        <ul class="nav nav-pills justify-content-center gap-2 px-3 pb-2" id="poemTabs" role="tablist">
+          <!-- Ruminations tab -->
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="ruminations-tab" data-bs-toggle="tab" data-bs-target="#ruminations-pane" type="button" role="tab" aria-controls="ruminations-pane" aria-selected="true">
+              Ruminations
+            </button>
+          </li>
+          <!-- Reflections tab -->
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="reflections-tab" data-bs-toggle="tab" data-bs-target="#reflections-pane" type="button" role="tab" aria-controls="reflections-pane" aria-selected="false">
+              Reflections
+            </button>
+          </li>
+        </ul>
+
+        <!-- Modal body - where the poem or reflection shows -->
+        <!-- Note: poem-scope makes sure that the css for this poem stays within this scope and not affect rest of the website -->
+        <div class="modal-body poem-scope">
+          <!-- Use custom css for this poem -->
+          <style id="poemCustomStyles"></style>
+
+          <div class="tab-content" id="poemTabContent">
+            <div class="tab-pane fade show active" id="ruminations-pane" role="tabpanel" aria-labelledby="ruminations-tab" tabindex="0">
+              <div id="ruminationsBody" class="poemTextPreserve"></div>
+            </div>
+            <div class="tab-pane fade" id="reflections-pane" role="tabpanel" aria-labelledby="reflections-tab" tabindex="0">
+              <div id="reflectionsBody" class="poemTextPreserve"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <!-- === Scripts === -->
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>

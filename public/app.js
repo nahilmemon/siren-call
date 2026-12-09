@@ -6,6 +6,15 @@ const communityPoemInput = document.querySelector("#communityPoemInput");
 let socket = io();
 // Element containing the rocks and seashells for the personal poems layer
 const oceanPersonalPoemsContainer = document.querySelector("#oceanPersonalPoems");
+// Personal Poem Modal Elements
+const personalPoemModalEl = document.querySelector("#personalPoemModal");
+const personalPoemModal = new bootstrap.Modal(personalPoemModalEl);
+const personalPoemTitle = document.querySelector("#personalPoemTitle");
+const ruminationsBody = document.querySelector("#ruminationsBody");
+const reflectionsBody = document.querySelector("#reflectionsBody");
+const poemCustomStyles = document.querySelector("#poemCustomStyles");
+const ruminationsTabButton = document.querySelector("#ruminations-tab");
+
 
 // === Socket Events === //
 // Log connection on the client side
@@ -179,7 +188,7 @@ function displayPersonalPoemsData(poemsList) {
         seashellButton.style.setProperty("--shell-size", `${poem.seashellOpened.size}%`);
         seashellButton.style.setProperty("--shell-rotation", `${poem.seashellOpened.rotation}deg`);
         seashellButton.style.setProperty("--shell-flip", poem.seashellOpened.flip ?? 1);
-        
+
         // Wait a moment to let the user see the shell open up before 
         // displaying the poem modal
         setTimeout(() => {
@@ -205,7 +214,32 @@ function displayPersonalPoemsData(poemsList) {
 
 // Open a poem modal for my personal poems
 function openPersonalPoemModal(poem) {
-  console.log("opening the modal now yay");
+  // Rewrite the contents of the modal
+  // Set the title
+  personalPoemTitle.textContent = poem.title;
+
+  // Rewrite the CSS for this poem using the custom CSS associated with from the 
+  // poem's json file
+  poemCustomStyles.textContent = `${poem.ruminationsCSS || ""}\n${poem.reflectionsCSS || ""}`;
+
+  // Fill in the ruminations and reflections tab
+  // Note: this should work for both plain text and html
+  ruminationsBody.innerHTML = poem.ruminationsHTML || "";
+  reflectionsBody.innerHTML = poem.reflectionsHTML || "";
+
+  // Whenever the modal opens, always open on the ruminations tab first
+  const firstTab = new bootstrap.Tab(ruminationsTabButton);
+  firstTab.show();
+
+  // If the same modal is reopened, reset the scroll position back to the top
+  // before reopening the modal
+  const modalBody = personalPoemModalEl.querySelector(".modal-body");
+  if (modalBody) {
+    modalBody.scrollTop = 0;
+  }
+
+  // Open the modal
+  personalPoemModal.show();
 }
 
 
