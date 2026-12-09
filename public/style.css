@@ -158,11 +158,87 @@ body {
 }
 
 /* === Personal Poem Modal === */
+/* Overall modal contents */
 .personalModalContent {
-  background-color: #062b3d;
-  color: #e8f8ff;
-  border: 2px solid var(--text-color);
-  border-radius: 1rem;
+  /* MODIFY: choose one of two below options */
+  /* Fallback background color in case image doesn't load */
+  /* background-color: #062b3d; */
+  /* Make modal background transparent */
+  --bs-modal-bg: transparent;
+  background-color: transparent !important;
+
+  /* Make the shadow follow the curves of the png */
+  box-shadow: none;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7));
+
+  /* Custom background image */
+  background-image: url('assets/hud/Panel4.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  color: var(--text-color);
+  border: none;
+  border-radius: 1.5rem;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+}
+
+/* Close Button */
+.customModalCloseButton {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent url('assets/hud/closeButton.png') center / contain no-repeat;
+  cursor: pointer;
+  margin-left: auto;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.customModalCloseButton:hover,
+.customModalCloseButton:focus-visible {
+  transform: scale(1.1);
+  filter: brightness(1.15);
+}
+
+/* Modal Tabs (for ruminations and reflections) */
+#poemTabs .nav-link {
+  background: transparent url('assets/hud/header.png') center / 100% 100% no-repeat;
+  color: var(--text-color);
+  border: none;
+  padding: 0.55rem 1.75rem;
+  font-size: 1.1rem;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+}
+
+#poemTabs .nav-link:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+#poemTabs .nav-link.active {
+  /* Remove default background color for the tab pill */
+  background-color: transparent; 
+  color: #ffffff;
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(0, 177, 151, 0.75));
+}
+
+/* Make the poem or reflecton text in the body scrollable */
+.personalModalContent .modal-body {
+  max-height: 55vh;
+  padding-right: 0.75rem;
+}
+
+/* Scrollbar design */
+.personalModalContent .modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+.personalModalContent .modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--text-color);
+  border-radius: 4px;
 }
 
 /* Preserve whitespace like indentation and line breaks for plain text and HTML poems */
@@ -170,4 +246,5 @@ body {
   white-space: pre-wrap;
   line-height: 1.7;
   font-size: 1.15rem;
+  color: var(--text-color);
 }
