@@ -4,14 +4,14 @@ const communityPoemForm = document.querySelector("#communityPoemForm");
 const communityPoemInput = document.querySelector("#communityPoemInput");
 
 // Socket
-let socket = io();
+const socket = io();
 
 // Element containing the rocks and seashells for the personal poems layer
 const oceanPersonalPoemsContainer = document.querySelector("#oceanPersonalPoems");
 
 // Personal Poem Modal Elements
-const personalPoemModalEl = document.querySelector("#personalPoemModal");
-const personalPoemModal = new bootstrap.Modal(personalPoemModalEl);
+const personalPoemModalDiv = document.querySelector("#personalPoemModal");
+const personalPoemModal = new bootstrap.Modal(personalPoemModalDiv);
 const personalPoemTitle = document.querySelector("#personalPoemTitle");
 const ruminationsBody = document.querySelector("#ruminationsBody");
 const reflectionsBody = document.querySelector("#reflectionsBody");
@@ -26,7 +26,9 @@ const otherFishes = {};
 // server
 let lastTimeUserSentMousePosition = 0;
 
-// === Intro Poem Overlay: A Siren's Call === //
+// === Intro Poem Overlay: A Siren's Call Elements === //
+// The poem's text contents, split into stanzas or what to show on each slide
+// in the carousel when the user first enters the website
 const sirenIntroSlides = [
   { type: "title", text: "A Siren’s Call" },
   { type: "stanza", text: "How does a siren call if she can’t sing?\nHow does a siren call if her voice isn’t steady? Weak? Fragile? Quiet? Soft?\nHow does a siren call if her voice can’t stand up against the cacophony of the world?" },
@@ -36,17 +38,24 @@ const sirenIntroSlides = [
   { type: "enter" }
 ];
 
+// Carousel elements
 const sirenIntroOverlay = document.querySelector("#sirenIntroOverlay");
 const sirenIntroCenter = document.querySelector(".sirenIntroCenter");
 const sirenIntroTitle = document.querySelector("#sirenIntroTitle");
-const sirenIntroStanzaText = document.querySelector("#sirenStanzaText");
+const sirenIntroStanzaText = document.querySelector("#sirenIntroStanzaText");
 const introPrevButton = document.querySelector("#introPrevButton");
 const introNextButton = document.querySelector("#introNextButton");
 const introEnterButton = document.querySelector("#introEnterButton");
-
+// To keep track of which slide the user is currently on
 let currentIntroSlideIndex = 0;
 document.body.classList.add("introActive");
 
+// Figure out the slide fade out speed from the css variable
+const slideFadeTime = parseFloat(
+  getComputedStyle(document.documentElement).getPropertyValue("--slide-fade-time")
+);
+// Show the fish cursor after the user has finished reading the entry poem and
+// entered the website
 const showFishCursorAfterIntroDelay = 1500;
 
 // === Socket Events === //
@@ -59,73 +68,111 @@ socket.on("connect", () => {
 window.addEventListener("load", () => {
   console.log("Client side app.js has successfully loaded!");
 
+  // Get all the personal poems from the public/personalPoems directory
+  getPersonalPoemsDataLocally();
+
+  // Note: for testing purposes, the personal poems were saved in the public 
+  // directory, but later I might store it in LowDB instead, in which case, use
+  // the following function call to retrieve the personal poems
   // Get all the personal poems from the database
   // getPersonalPoemsDataFromDatabase();
-  getPersonalPoemsDataLocally();
 
   // Get all the community poems from the database
   getCommunityPoemsData();
+
+  // Show the intro slide of the entry poem carousel
+  displayIntroCarouselSlide();
 });
 
 // === Intro Overlay: A Siren's Call === //
-// Figure out the slide fade out speed from the css variable
-const slideFadeTime = parseFloat(
-  getComputedStyle(document.documentElement).getPropertyValue("--slide-fade-time")
-);
-
-function displayIntroSlide() {
+// Show the entry poem carousel
+function displayIntroCarouselSlide() {
+  // First hide (fade out) the center contents of the slide where the poem text 
+  // shows
   sirenIntroCenter.style.opacity = 0;
 
+  // Set a small delay while the old slide content fades out and the new one
+  // shows up
   setTimeout(() => {
+    // Get the current slide type and contents
     const currentSlide = sirenIntroSlides[currentIntroSlideIndex];
 
-    // Hide all 3 center views first, then reveal only the active one
+    // There are 3 slide types. Hide all of them at first and only show the 
+    // active one. Note: d-none is a bootstrap class.
     sirenIntroTitle.classList.add("d-none");
     sirenIntroStanzaText.classList.add("d-none");
     introEnterButton.classList.add("d-none");
 
+    // Depending on what type of slide is active, show the poem title slide
     if (currentSlide.type === "title") {
+      // Swap out the text
       sirenIntroTitle.textContent = currentSlide.text;
+      // Show the slide text
       sirenIntroTitle.classList.remove("d-none");
-    } else if (currentSlide.type === "stanza") {
-      // Split this stanza into individual lines so that the css can decrease 
+    } 
+    // Otherwise show the stanza slide (the actual poem text)
+    else if (currentSlide.type === "stanza") {
+      // Swap out the text
+      // Split this stanza into individual lines so that the CSS can decrease 
       // line spacing between wrapped lines vs. actual lines
       sirenIntroStanzaText.innerHTML = currentSlide.text
         .split("\n")
         .map((line) => `<div class="stanzaLine">${line}</div>`)
         .join("");
+      // Show the slide text
       sirenIntroStanzaText.classList.remove("d-none");
-    } else if (currentSlide.type === "enter") {
+    } 
+    // Otherwise show the enter button slide
+    else if (currentSlide.type === "enter") {
+      // Show the enter button
       introEnterButton.classList.remove("d-none");
     }
 
-    // Update left/right arrow disabled states
+    // Disable the left arrow button if the user is on the first slide
     introPrevButton.disabled = currentIntroSlideIndex === 0;
+    // Disable the right arrow button if the user is on the last slide
     introNextButton.disabled = currentIntroSlideIndex === sirenIntroSlides.length - 1;
 
+    // Fade the slide back in now that the new content is ready
     sirenIntroCenter.style.opacity = 1;
   }, slideFadeTime);
 }
 
-displayIntroSlide();
-
+// Show the previous slide of the entry poem carousel if the user clicks the < 
+// button
 introPrevButton.addEventListener("click", () => {
+  // Only decrease the slide index if the user isn't on the first slide
   if (currentIntroSlideIndex > 0) {
+    // Decrease slide index
     currentIntroSlideIndex--;
-    displayIntroSlide();
+    // Show the slide
+    displayIntroCarouselSlide();
   }
 });
 
+// Show the next slide of the entry poem carousel if the user clicks the > 
+// button
 introNextButton.addEventListener("click", () => {
+  // Only increase the slide index if the user isn't on the last slide
   if (currentIntroSlideIndex < sirenIntroSlides.length - 1) {
+    // Increase slide index
     currentIntroSlideIndex++;
-    displayIntroSlide();
+    // Show the slide
+    displayIntroCarouselSlide();
   }
 });
 
+// Hide the entry poem carousel and show the ocean if the user clicks the 
+// enter button (on the last slide of the entry poem carousel)
 introEnterButton.addEventListener("click", () => {
+  // Show the ocean. Note: for now it's a fade out animation, but in a future
+  // iteration, this will ideally show a translation animation from the dark
+  // bottom of the ocean where the entry poem is to the brighter top of the
+  // ocean where the seashells and other poems are
   sirenIntroOverlay.classList.add("riseUp");
+  // Show the fish cursor after the ocean appears
   setTimeout(() => {
+    // Hide the entry poem carousel
     document.body.classList.remove("introActive");
     sirenIntroOverlay.remove();
   }, showFishCursorAfterIntroDelay);
@@ -150,8 +197,8 @@ document.addEventListener("mousemove", function (event) {
   const mouseYPosPercent = (event.clientY / window.innerHeight) * 100;
   // console.log(`mouse xPos: ${mouseX}, mouse yPos: ${mouseY}`);
 
-  // Create properly formatted mouse data object to send to server
-  let mouseObject = {
+  // Create properly formatted mouse data object to send to the server
+  const mouseObject = {
     xPos: Number(mouseXPosPercent.toFixed(2)),
     yPos: Number(mouseYPosPercent.toFixed(2))
   };
@@ -162,6 +209,8 @@ document.addEventListener("mousemove", function (event) {
 
 // Draw a live fish where the given user's mouse is positioned
 function drawFish(liveUserMouseData) {
+  // Look up the existing fish cursor element for this user's socket ID
+  // Note: this may return undefined for new users
   let fishImg = otherFishes[liveUserMouseData.id];
 
   // If a new visitor arrives, i.e. their fish doesn't exist yet, 
@@ -210,20 +259,19 @@ async function getPersonalPoemsDataFromDatabase() {
   try {
     console.log("Attempting to get the personal poems data from the server:");
     // Fetch all the personal poems from the database
-    let personalPoemsResponse = await fetch('/personalPoems');
+    const personalPoemsResponse = await fetch('/personalPoems');
 
     // Convert the response into json
-    let serverData = await personalPoemsResponse.json();
+    const serverData = await personalPoemsResponse.json();
     // Extract the personalPoems array from the incoming database object container
-    let personalPoemsData = serverData.personalPoems; 
+    const personalPoemsData = serverData.personalPoems; 
 
     console.log("All personal poems from the database have been received:");
     console.log(personalPoemsData);
 
     // Display the personal poems data from the database onto the page's HTML
     console.log("Displaying all the personal poems received from the database.");
-    displayPersonalPoemsData();
-    
+    displayPersonalPoemsData(personalPoemsData);
   } catch (error) {
     console.log("Something went wrong while trying to get the personal poems data from the database:");
     console.log(`error: ${error}`);
@@ -248,7 +296,7 @@ async function getPersonalPoemsDataLocally() {
     );
 
     console.log("Personal poems retrieved:", personalPoemsData);
-    // Next step: we will pass personalPoemsData into displayPersonalPoemsData()!
+    // Display each personal poem
     displayPersonalPoemsData(personalPoemsData)
   } catch (error) {
     console.error("Error loading personal poem files:", error);
@@ -263,7 +311,7 @@ function displayPersonalPoemsData(poemsList) {
 
   // Loop through each poem object from the personalPoems/index.json file
   poemsList.forEach((poem) => {
-    // Create the outer rock container (<div class="rockPositioning">)
+    // Create the outer rock container (<div class="rockPositioning"></div>)
     const rockDiv = document.createElement("div");
     rockDiv.classList.add("rockPositioning");
     rockDiv.style.left = `${poem.rock.xPos}%`;
@@ -273,8 +321,8 @@ function displayPersonalPoemsData(poemsList) {
     
     // Create the rock image (<img class="rockImage">)
     const rockImg = document.createElement("img");
-    // Use a safe fall back source in case it couldn't find the image specified
-    // in the json file
+    // Use a safe fallback source in case it couldn't find the image specified
+    // in the JSON file
     rockImg.src = `assets/rocks/${poem.rock.image || "rock01.png"}`;
     rockImg.alt = ""; // No alt text since the rock is only decorative
     rockImg.classList.add("rockImage");
@@ -286,7 +334,7 @@ function displayPersonalPoemsData(poemsList) {
     seashellButton.classList.add("seashellButton", "seashellClosedButton");
     seashellButton.setAttribute("aria-label", `Open seashell to read ${poem.title}`);
 
-    // Use the values from the poem's json file to position and size the 
+    // Use the values from the poem's JSON file to position and size the 
     // seashell
     seashellButton.style.setProperty("--shell-xPos", `${poem.seashellClosed.xPos}%`);
     seashellButton.style.setProperty("--shell-yPos", `${poem.seashellClosed.yPos}%`);
@@ -296,8 +344,8 @@ function displayPersonalPoemsData(poemsList) {
 
     // Place the closed seashell image inside the seashell button
     const seashellImg = document.createElement("img");
-    // Use a safe fall back source in case it couldn't find the image specified
-    // in the json file
+    // Use a safe fallback source in case it couldn't find the image specified
+    // in the JSON file
     seashellImg.src = `assets/pearl/${poem.seashellClosed.image || "seashellClosedGreen.png"}`;
     seashellImg.alt = "";
     seashellButton.appendChild(seashellImg);
@@ -305,14 +353,16 @@ function displayPersonalPoemsData(poemsList) {
     // To keep track on whether the seashell has been opened yet or not
     let isSeashellOpened = false;
 
+    // If the user clicks on the seashell, change the image from closed to open
+    // and show the poem modal
     seashellButton.addEventListener("click", () => {
       // If the seashell is closed, i.e. hasn't been opened before
       if (!isSeashellOpened) {
         // Update seashell's opening state
         isSeashellOpened = true;
         // Swap the image to the opened version 
-        // Note: sse a safe fall back source in case it couldn't find the image 
-        // specified in the json file
+        // Note: use a safe fallback source in case it couldn't find the image 
+        // specified in the JSON file
         seashellImg.src = `assets/pearl/${poem.seashellOpened.image || "seashellOpenGreen.png"}`;
         // Use the correct clip path to modify the hitbox around the seashell
         seashellButton.classList.remove("seashellClosedButton");
@@ -340,7 +390,7 @@ function displayPersonalPoemsData(poemsList) {
       }
     });
 
-    // 5. Put the rock image and shell button inside the rock container, 
+    // Put the rock image and shell button inside the rock container, 
     // then add to the page
     rockDiv.appendChild(rockImg);
     rockDiv.appendChild(seashellButton);
@@ -354,8 +404,10 @@ function openPersonalPoemModal(poem) {
   // Set the title
   personalPoemTitle.textContent = poem.title;
 
-  // Rewrite the CSS for this poem using the custom CSS associated with from the 
-  // poem's json file
+  // Rewrite the CSS for this poem using the custom CSS associated with the 
+  // poem's JSON file. Note: Only inject HTML and CSS here because personal poem 
+  // JSON files were locally and personally written by me, but definitely don't 
+  // do this with community poems!
   poemCustomStyles.textContent = `${poem.ruminationsCSS || ""}\n${poem.reflectionsCSS || ""}`;
 
   // Fill in the ruminations and reflections tab
@@ -369,7 +421,7 @@ function openPersonalPoemModal(poem) {
 
   // If the same modal is reopened, reset the scroll position back to the top
   // before reopening the modal
-  const modalBody = personalPoemModalEl.querySelector(".modal-body");
+  const modalBody = personalPoemModalDiv.querySelector(".modal-body");
   if (modalBody) {
     modalBody.scrollTop = 0;
   }
@@ -378,27 +430,26 @@ function openPersonalPoemModal(poem) {
   personalPoemModal.show();
 }
 
-
 // === Old Community Poems === //
-// Get all the personal poems data from the database
+// Get all the community poems data from the database
 async function getCommunityPoemsData() {
   try {
     console.log("Attempting to get the community poems data from the server:");
     // Fetch all the community poems from the database
-    let communityPoemsResponse = await fetch('/communityPoems');
+    const communityPoemsResponse = await fetch('/communityPoems');
 
     // Convert the response into json
-    let serverData = await communityPoemsResponse.json();
-    // Extract the communityPoems array from the incoming database object container
-    let communityPoemsData = serverData.communityPoems; 
+    const serverData = await communityPoemsResponse.json();
+    // Extract the communityPoems array from the incoming database object 
+    // container
+    const communityPoemsData = serverData.communityPoems; 
 
     console.log("All community poems from the database have been received:");
     console.log(communityPoemsData);
 
     // Display the community poems data from the database onto the page's HTML
     console.log("Displaying all the community poems received from the database.");
-    displayCommunityPoemsData();
-    
+    displayCommunityPoemsData(communityPoemsData);   
   } catch (error) {
     console.log("Something went wrong while trying to get the community poems data from the database:");
     console.log(`error: ${error}`);
@@ -406,11 +457,12 @@ async function getCommunityPoemsData() {
 }
 
 // Display each community poem
-function displayCommunityPoemsData() {
-
+function displayCommunityPoemsData(communityPoemsData) {
+  // Not yet implemented
 }
 
 // === New Community Poems === //
+// Note: Currently inactive and yet to be completed
 // Send poem data to the server whenever a visitor submits a poem to the ocean
 // communityPoemForm.addEventListener("submit", function (event) {
 //   // Prevent page from refreshing
@@ -430,18 +482,18 @@ function displayCommunityPoemsData() {
 //   // Create properly formatted poem data object to send to server
 //   let poemObject = {
 //     textContents: newCommunityPoem,
-//     // Choose positions on a scale 0 - 1, 
+//     // Choose random position on a scale 0 - 1, 
 //     xPos: Number((Math.random() * 0.8 + 0.1).toFixed(2)),
 //     yPos: Number((Math.random() * 0.8 + 0.1).toFixed(2))
 //   };
 
-//   // Send the mouse position to the server
+//   // Send the poem submission to the server
 //   socket.emit("submitNewPoem", poemObject);
 // });
 
 // Add a clickable community poem pearl into the ocean
 function addCommunityPoemPearl(communityPoem) {
-  // idk yet... @_@
+  // Not yet implemented
 }
 
 // Listen to the server for a new poem submitted by the community

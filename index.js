@@ -40,7 +40,7 @@ server.listen(PORT, ()=> {
   console.log(`** Running at localhost: ${PORT}`);
 });
 
-// === HTTP Routes (for loading data from lowDB database === //
+// === HTTP Routes (for loading data from lowDB database) === //
 // Display personal poetry data from the database onto the server
 app.get("/personalPoems", async (request, response) => {
   // Read all the poemData from the database
@@ -69,7 +69,7 @@ app.get("/communityPoems", async (request, response) => {
   const purgedCommunityPoemsArray = receivedCommunityPoemsArray.filter(
     (currentPoem) => currentTimestamp - currentPoem.time < purgeLimit
   );
-  // If at least one poem was removed, i.e. if the length of the aray has 
+  // If at least one poem was removed, i.e. if the length of the array has 
   // decreased, then update the database with the shorter array
   if (purgedCommunityPoemsArray.length !== originalCommunityPoemsLength) {
     db.data.communityPoems = purgedCommunityPoemsArray;
@@ -103,7 +103,7 @@ io.on("connection", (socket) => {
 
   // Listen for when a user submits a new poem 
   socket.on("submitNewPoem", async (incomingPoemData) => {
-    // Create a unique id for the thought object
+    // Create a unique id for the poem object
     incomingPoemData.id = crypto.randomUUID();
     // Add a timestamp
     incomingPoemData.time = Date.now();
@@ -118,7 +118,7 @@ io.on("connection", (socket) => {
   // Listen for when a client disconnects from the server
   socket.on("disconnect", () => {
     console.log(`A client disconnected at ID: ${socket.id}`);
-    // Let all the cients know that this particular user left
+    // Let all the clients know that this particular user left
     // (so that their mouse/fish can be removed)
     io.emit("userDisconnected", socket.id);
   });

@@ -36,7 +36,7 @@
   <div id="oceanCreatures" class="position-fixed top-0 start-0 w-100 h-100 pe-none" aria-hidden="true"></div>
 
   <!-- Layer 5: Personal Poems Floating in Ocean -->
-  <!-- Rocks, Seashells, Personal Poem Pearls, Invitation -->
+  <!-- Primary interactive layer - rocks, seashells, personal poem pearls, invitation -->
   <main id="oceanPersonalPoems" class="position-fixed top-0 start-0 w-100 h-100"></main>
 
   <!-- Layer 6: Community Poem Pearls -->
@@ -58,9 +58,9 @@
     <!-- Center Content Area -->
     <div class="sirenIntroCenter text-center px-3">
       <!-- Poem title -->
-      <h1 id="sirenIntroTitle" class="display-4 d-none"><strong>A Siren’s Call</h1>
+      <h1 id="sirenIntroTitle" class="display-4 d-none"><strong>A Siren’s Call</strong></h1>
       <!-- Poem text -->
-      <div id="sirenStanzaText" class="fs-6 poemTextPreserve d-none"></div>
+      <div id="sirenIntroStanzaText" class="fs-6 poemTextPreserve d-none"></div>
       <!-- Enter button -->
       <button type="button" id="introEnterButton" class="btn fs-2 d-none">ENTER</button>
     </div>
@@ -89,13 +89,13 @@
 
         <!-- Show two tabs -->
         <ul class="nav nav-pills justify-content-center gap-2 px-3 pb-2" id="poemTabs" role="tablist">
-          <!-- Ruminations tab -->
+          <!-- Ruminations tab's title -->
           <li class="nav-item" role="presentation">
             <button class="nav-link active" id="ruminations-tab" data-bs-toggle="tab" data-bs-target="#ruminations-pane" type="button" role="tab" aria-controls="ruminations-pane" aria-selected="true">
               Ruminations
             </button>
           </li>
-          <!-- Reflections tab -->
+          <!-- Reflections tab's title -->
           <li class="nav-item" role="presentation">
             <button class="nav-link" id="reflections-tab" data-bs-toggle="tab" data-bs-target="#reflections-pane" type="button" role="tab" aria-controls="reflections-pane" aria-selected="false">
               Reflections
@@ -108,11 +108,13 @@
         <div class="modal-body poem-scope">
           <!-- Use custom css for this poem -->
           <style id="poemCustomStyles"></style>
-
+          <!-- Text content -->
           <div class="tab-content" id="poemTabContent">
+            <!-- Ruminations tab's body -->
             <div class="tab-pane fade show active" id="ruminations-pane" role="tabpanel" aria-labelledby="ruminations-tab" tabindex="0">
               <div id="ruminationsBody" class="poemTextPreserve"></div>
             </div>
+            <!-- Reflections tab's body -->
             <div class="tab-pane fade" id="reflections-pane" role="tabpanel" aria-labelledby="reflections-tab" tabindex="0">
               <div id="reflectionsBody" class="poemTextPreserve"></div>
             </div>
